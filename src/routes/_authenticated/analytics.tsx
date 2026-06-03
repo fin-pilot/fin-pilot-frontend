@@ -446,14 +446,16 @@ function MetricsBlock({
     <div>
       <h3 className="mb-2 text-sm font-medium">{title}</h3>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
-        {Object.entries(data).map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-2">
-            <dt className="text-muted-foreground">{k}</dt>
-            <dd className="font-mono tabular-nums">
-              {typeof v === "number" ? v.toFixed(4) : String(v ?? "—")}
-            </dd>
-          </div>
-        ))}
+        {Object.entries(data)
+          .filter(([, v]) => v !== null && typeof v !== "object")
+          .map(([k, v]) => (
+            <div key={k} className="flex justify-between gap-2">
+              <dt className="text-muted-foreground">{k}</dt>
+              <dd className="font-mono tabular-nums">
+                {typeof v === "number" ? v.toFixed(4) : String(v ?? "—")}
+              </dd>
+            </div>
+          ))}
       </dl>
     </div>
   );
